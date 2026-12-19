@@ -128,7 +128,7 @@ button { cursor: pointer; }
 <h1>For Aubri ❤️</h1>
 <p>I made something special just for you</p>
 
-<div class="counter" id="counter">0 / 1000</div>
+<div class="counter" id="counter">0 / 50</div>
 
 <div class="progress">
   <div class="bar" id="bar"></div>
@@ -182,15 +182,15 @@ function makeParticles() {
 }
 
 function addTap() {
-  if (taps >= 1000) return;
+  if (taps >= 50) return;
 
   taps++;
-  document.getElementById("counter").textContent = taps + " / 1000";
-  document.getElementById("bar").style.width = (taps/1000*100) + "%";
+  document.getElementById("counter").textContent = taps + " / 50";
+  document.getElementById("bar").style.width = (taps/50*100) + "%";
 
   makeParticles();
 
-  if (taps === 1000) {
+  if (taps === 50) {
     document.getElementById("hint").textContent = "You unlocked your surprise!";
     document.getElementById("question").style.display = "block";
   }
