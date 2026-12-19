@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Aubri ❤️</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle, #351025, #090008 75%);
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.container {
+  padding: 45px 18px;
+  max-width: 650px;
+  margin: auto;
+}
+
+h1 {
+  color: #ff75b9;
+  text-shadow: 0 0 18px #ff168d;
+}
+
+.counter {
+  font-size: 30px;
+  color: #ff9bcf;
+  margin: 25px;
+}
+
+.progress {
+  width: 90%;
+  height: 13px;
+  background: #351526;
+  border-radius: 20px;
+  margin: 20px auto;
+  overflow: hidden;
+}
+
+.bar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #ff168d, #ff9bcf);
+  transition: width .2s;
+}
+
+button { cursor: pointer; }
+
+.tap {
+  background: linear-gradient(135deg, #ff168d, #9d36ff);
+  color: white;
+  border: none;
+  padding: 22px 45px;
+  font-size: 22px;
+  border-radius: 50px;
+  box-shadow: 0 0 25px #ff168d;
+  margin: 20px;
+}
+
+.tap:active { transform: scale(.94); }
+
+#question, #letter {
+  display: none;
+  margin-top: 35px;
+}
+
+.choice {
+  padding: 14px 35px;
+  border: none;
+  border-radius: 30px;
+  font-size: 19px;
+  margin: 10px;
+}
+
+.yes { background: #ff168d; color: white; }
+.no { background: #333; color: white; }
+
+#message {
+  color: #ff91c8;
+  font-size: 23px;
+  margin: 20px;
+}
+
+.love-letter {
+  background: #240d1d;
+  border: 1px solid #ff65ae;
+  border-radius: 20px;
+  padding: 25px;
+  line-height: 1.8;
+  box-shadow: 0 0 25px #ff168d55;
+  text-align: left;
+}
+
+.love-letter h2 { text-align: center; }
+
+.particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 10;
+  animation: floatAway 5s ease-out forwards;
+}
+
+@keyframes floatAway {
+  0% {
+    opacity: 0;
+    transform: translate(0,0) scale(.4);
+  }
+  15% { opacity: 1; }
+  100% {
+    opacity: 0;
+    transform: translate(var(--moveX),-180px) scale(1.5) rotate(160deg);
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>For Aubri ❤️</h1>
+<p>I made something special just for you</p>
+
+<div class="counter" id="counter">0 / 1000</div>
+
+<div class="progress">
+  <div class="bar" id="bar"></div>
+</div>
+
+<button class="tap" onclick="addTap()">Tap for love ❤️</button>
+
+<p id="hint">Keep tapping to unlock your surprise</p>
+
+<div id="question">
+  <h2>Do u promise to be mine forever?</h2>
+  <button class="choice yes" onclick="sayYes()">YES ❤️</button>
+  <button class="choice no" onclick="sayNo()">NO</button>
+  <div id="message"></div>
+</div>
+
+<div id="letter">
+  <div class="love-letter">
+    <h2>My Boo ❤️</h2>
+    <p>
+      Dear Boo, I honestly don't even know where to start because there is so much I want to tell you. I just want you to know how much you mean to me and how happy I am to have you in my life. Ever since we started talking again, you've given me so many reasons to smile. I love the way you make me laugh, the way you talk to me, the little things you do without even realizing how much they mean to me, and just the fact that you're you. I don't think you understand how special you are to me. I could be having the worst day ever and somehow talking to you makes everything feel better. I love hearing your voice, getting your messages, knowing you're thinking about me, and making memories with you. I know neither of us is perfect, and we're probably going to have disagreements sometimes, but I never want you to feel like you have to question how much I care about you. I want to be there for you on your best days and your worst days. I want to make you laugh when you're upset, remind you how amazing you are when you forget, and give you a reason to smile whenever I can. I want us to keep growing together, learning more about each other, and making memories that we'll look back on one day and smile about. I don't need everything to be perfect because having you in my life already means so much to me. If I could go back and choose who to spend my time with all over again, I'd still choose you. I hope you know that you're appreciated, you're important, and you're loved more than you probably realize. Thank you for being you, Boo. I'm so lucky to have you, and I can't wait to see what the future holds for us. I love you sooooo muchhhh ❤️
+    </p>
+  </div>
+</div>
+
+</div>
+
+<script>
+let taps = 0;
+
+function makeParticles() {
+  const symbols = ["♥","♥","✿","❀","✾"];
+
+  for (let i = 0; i < 7; i++) {
+    const p = document.createElement("div");
+    p.className = "particle";
+    p.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+
+    p.style.color = p.textContent === "♥"
+      ? (Math.random() > .5 ? "#ff174f" : "#3399ff")
+      : "#ff8ac7";
+
+    p.style.fontSize = (18 + Math.random()*25) + "px";
+    p.style.left = Math.random()*100 + "vw";
+    p.style.top = (45 + Math.random()*40) + "vh";
+    p.style.setProperty("--moveX", (Math.random()*200-100)+"px");
+
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 5000);
+  }
+}
+
+function addTap() {
+  if (taps >= 1000) return;
+
+  taps++;
+  document.getElementById("counter").textContent = taps + " / 1000";
+  document.getElementById("bar").style.width = (taps/1000*100) + "%";
+
+  makeParticles();
+
+  if (taps === 1000) {
+    document.getElementById("hint").textContent = "You unlocked your surprise!";
+    document.getElementById("question").style.display = "block";
+  }
+}
+
+function sayYes() {
+  document.getElementById("message").textContent = "Awww I love u Boo ❤️";
+  document.getElementById("letter").style.display = "block";
+  makeParticles();
+}
+
+function sayNo() {
+  document.getElementById("message").textContent = "WRONG ANSWER TRY AGAIN 😭";
+}
+</script>
+</body>
+</html>
